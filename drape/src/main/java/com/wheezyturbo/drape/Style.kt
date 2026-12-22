@@ -91,7 +91,7 @@ fun Profile.score(s: Shade): Float {
     return harmony + contrast
 }
 
-fun Profile.bestColours(count: Int = 6): List<Shade> = Shades.filter { !it.neutral }.sortedByDescending { score(it) }.take(count)
+fun Profile.bestColours(count: Int = 6): List<Shade> = Shades.filter { !it.neutral && abs(it.light - skinLight) >= 0.12f }.sortedByDescending { score(it) }.take(count)
 fun Profile.bestNeutrals(count: Int = 5): List<Shade> = Shades.filter { it.neutral && "denim" !in it.name }.sortedByDescending { score(it) }.take(count)
 
 /** How a garment is drawn. */
@@ -168,6 +168,8 @@ Island time|PARTY|M|HM|knitted polo shirt:TEE,pleated trousers:WIDE,leather loaf
 Weightless|WORK|M|H|linen shirt:SHIRT,tailored linen trousers:STRAIGHT,leather loafers:SHOE
 Late terrace|DATE|M|H|knitted polo shirt:TEE,tailored linen trousers:STRAIGHT,suede loafers:SHOE
 Gym floor|ACTIVE|MW|C|fleece sweatshirt:KNIT,tapered joggers:SLIM,training shoes:SNEAKER
+Fireside|DATE|MW|C|cashmere roll neck:KNIT,wool peacoat:JACKET,tailored trousers:STRAIGHT,leather boots:BOOT
+Snow globe|PARTY|W|C|velvet midi dress:DRESS,long wool coat:COAT,ankle boots:BOOT
 Best guest|WEDDING|M|HM|white dress shirt:SHIRT,linen suit blazer:BLAZER,matching suit trousers:STRAIGHT,leather derby shoes:SHOE
 Winter vows|WEDDING|M|MC|dress shirt:SHIRT,wool suit blazer:BLAZER,matching suit trousers:STRAIGHT,oxford shoes:SHOE
 Festive kurta|WEDDING|M|HMC|embroidered kurta:TUNIC,churidar trousers:SLIM,leather juttis:SHOE
@@ -175,7 +177,7 @@ Bandhgala|WEDDING|M|MC|silk kurta:TUNIC,bandhgala jacket:BLAZER,slim trousers:SL
 Garden party|WEDDING|W|HM|floral midi dress:DRESS,block heels:HEEL
 Black tie|WEDDING|W|HMC|floor length gown:GOWN,metallic heels:HEEL
 Festive anarkali|WEDDING|W|HMC|embroidered anarkali:GOWN,silk dupatta:SHAWL,embellished juttis:SHOE
-Winter guest|WEDDING|W|C|long sleeve velvet dress:DRESS,cashmere shawl:SHAWL,pointed heels:HEEL
+Winter guest|WEDDING|W|C|velvet midi dress:DRESS,cashmere shawl:SHAWL,pointed heels:HEEL
 Gate change|TRAVEL|MW|MC|soft sweatshirt:KNIT,bomber jacket:JACKET,tapered joggers:SLIM,running sneakers:SNEAKER
 Carry-on only|TRAVEL|MW|HM|breathable t-shirt:TEE,overshirt:JACKET,drawstring trousers:STRAIGHT,slip on sneakers:SNEAKER
 Coast road|TRAVEL|MW|H|linen shirt:SHIRT,relaxed linen trousers:WIDE,leather sandals:SANDAL

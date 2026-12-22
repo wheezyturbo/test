@@ -256,6 +256,7 @@ def lumen():
     shot("moods-2")
     tap("Start Ember")
     tap("Begin")
+    find("Pause")
     time.sleep(26)
     shot("session")
     tap("Close")
@@ -370,6 +371,9 @@ def prepare():
     adb("shell", "wm", "density", "210")
     adb("shell", "settings", "put", "secure", "show_ime_with_hard_keyboard", "0")
     adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
+    # Moving backgrounds take every processor core here and starve typing and taps.
+    for scale in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
+        adb("shell", "settings", "put", "global", scale, "0")
     time.sleep(20)
 
 
@@ -396,6 +400,8 @@ for app in ("tally", "evenly", "vital", "easy", "recall", "lumen", "drape", "kin
     except Exception as e:  # keep going, so one run reports every app
         failed.append(f"{app}: {e}")
         shot("failure")
+        events = adb("logcat", "-d", "-b", "events,crash").splitlines()
+        print("\n".join([e[:300] for e in events if package in e][-40:]), flush=True)
         dark(False)
     crash = adb("logcat", "-d", "-b", "crash")
     if package in crash:

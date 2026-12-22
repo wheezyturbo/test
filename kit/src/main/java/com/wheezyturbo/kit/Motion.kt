@@ -1,5 +1,6 @@
 package com.wheezyturbo.kit
 
+import android.provider.Settings
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
@@ -32,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -75,11 +77,16 @@ fun Modifier.rise(index: Int = 0): Modifier {
     }
 }
 
-/** Seconds since this composable appeared, ticking every frame. */
+/** Seconds since this composable appeared, ticking every frame. Stands still when the phone is set to remove animations. */
 @Composable
-fun frameTime(): State<Float> = produceState(0f) {
-    val start = withFrameNanos { it }
-    while (true) withFrameNanos { value = (it - start) / 1_000_000_000f }
+fun frameTime(): State<Float> {
+    val context = LocalContext.current
+    return produceState(0f) {
+        val scale = Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+        if (scale == 0f) return@produceState
+        val start = withFrameNanos { it }
+        while (true) withFrameNanos { value = (it - start) / 1_000_000_000f }
+    }
 }
 
 /** Text whose characters roll individually when the value changes. */

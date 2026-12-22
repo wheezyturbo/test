@@ -56,7 +56,9 @@ import com.wheezyturbo.kit.JsonFile
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun LumenApp() {
-    var open by remember { mutableStateOf<Scene?>(null) }
+    // Kept through a restart of the screen, such as the phone switching to dark mode mid-session.
+    var openId by rememberSaveable { mutableStateOf<Int?>(null) }
+    val open = Scenes.firstOrNull { it.id == openId }
     var tab by rememberSaveable { mutableIntStateOf(0) }
     val context = LocalContext.current
     val file = remember { JsonFile(context, "history") }
@@ -65,7 +67,7 @@ fun LumenApp() {
     }
     val pager = rememberPagerState(pageCount = { Scenes.size })
 
-    BackHandler(enabled = open != null) { open = null }
+    BackHandler(enabled = open != null) { openId = null }
 
     Box(Modifier.fillMaxSize().background(Ink)) {
         SharedTransitionLayout {
@@ -80,14 +82,14 @@ fun LumenApp() {
                         onTab = { tab = it },
                         pager = pager,
                         history = history,
-                        onOpen = { open = it },
+                        onOpen = { openId = it.id },
                         shared = this@SharedTransitionLayout,
                         visibility = this@AnimatedContent,
                     )
                 } else {
                     Session(
                         scene = scene,
-                        onClose = { open = null },
+                        onClose = { openId = null },
                         onProgress = {
                             history = history.put(it)
                             file.write(history.toJson())

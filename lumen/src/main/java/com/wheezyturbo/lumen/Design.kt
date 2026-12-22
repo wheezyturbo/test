@@ -13,11 +13,8 @@ import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -70,15 +67,6 @@ fun LumenTheme(content: @Composable () -> Unit) {
         ),
     ) {
         ProvideTextStyle(TextStyle(fontFamily = family), content)
-    }
-}
-
-/** Seconds since this composable entered the screen, updated every frame. */
-@Composable
-fun rememberTime(): State<Float> = produceState(0f) {
-    val start = withFrameNanos { it }
-    while (true) {
-        withFrameNanos { value = (it - start) / 1_000_000_000f }
     }
 }
 

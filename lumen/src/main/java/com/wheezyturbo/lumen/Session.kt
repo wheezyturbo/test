@@ -5,6 +5,7 @@ import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.EaseInOutSine
 import androidx.compose.animation.core.spring
@@ -44,6 +45,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -63,12 +65,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.wheezyturbo.kit.newId
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 /** Shorter visits are not counted as a session. */
 private const val MIN_SECONDS = 20
+
+/** Moves to [target], always taking [ms] so the breathing keeps its pace when the phone removes animations. */
+private suspend fun Animatable<Float, AnimationVector1D>.over(ms: Int, target: Float) = coroutineScope {
+    launch { animateTo(target, tween(ms, easing = EaseInOutSine)) }
+    delay(ms.toLong())
+}
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
@@ -80,16 +90,16 @@ fun Session(
     visibility: AnimatedVisibilityScope,
 ) {
     val haptic = LocalHapticFeedback.current
-    var running by remember { mutableStateOf(false) }
-    var elapsed by remember { mutableIntStateOf(0) }
+    var running by rememberSaveable { mutableStateOf(false) }
+    var elapsed by rememberSaveable { mutableIntStateOf(0) }
     var phase by remember { mutableStateOf("Ready when you are") }
     val breath = remember { Animatable(0.62f) }
     val total = scene.minutes * 60
     val done = elapsed >= total
 
     // Saved every few seconds, so a session still counts if the phone closes the app.
-    val id = remember { newId() }
-    val day = remember { LocalDate.now().toEpochDay() }
+    val id = rememberSaveable { newId() }
+    val day = rememberSaveable { LocalDate.now().toEpochDay() }
     val save by rememberUpdatedState { if (elapsed >= MIN_SECONDS) onProgress(Sit(id, day, elapsed, scene.id)) }
     LaunchedEffect(elapsed) { if (elapsed % 10 == 0 || elapsed >= total) save() }
     DisposableEffect(Unit) { onDispose { save() } }
@@ -118,11 +128,11 @@ fun Session(
         while (true) {
             phase = "Breathe in"
             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-            breath.animateTo(1f, tween(4000, easing = EaseInOutSine))
+            breath.over(4000, 1f)
             phase = "Hold"
             delay(1400)
             phase = "Breathe out"
-            breath.animateTo(0.55f, tween(5200, easing = EaseInOutSine))
+            breath.over(5200, 0.55f)
         }
     }
     LaunchedEffect(running) {

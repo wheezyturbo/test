@@ -12,6 +12,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ShaderBrush
+import com.wheezyturbo.kit.frameTime
 import kotlin.math.sin
 
 /** Flowing, domain-warped colour field with a soft light that follows a touch point. */
@@ -104,7 +105,7 @@ fun Aurora(
     modifier: Modifier = Modifier,
     touch: () -> Offset = { Offset(-9f, -9f) },
 ) {
-    val time = rememberTime()
+    val time = frameTime()
     val shader = remember { newShader(AURORA) }
     if (shader != null && Build.VERSION.SDK_INT >= 33) {
         Box(
@@ -150,7 +151,7 @@ fun Blobs(
     points: (time: Float, width: Float, height: Float) -> List<Offset>,
     modifier: Modifier = Modifier,
 ) {
-    val time = rememberTime()
+    val time = frameTime()
     val shader = remember { newShader(BLOBS) }
     if (shader != null && Build.VERSION.SDK_INT >= 33) {
         Box(

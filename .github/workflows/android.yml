@@ -1,0 +1,60 @@
+name: Android build
+
+on:
+  push:
+    branches: [android-ci-lab]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon --stacktrace assembleDebug 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      # Publish the result to the ci-logs branch so the build can be read with plain git.
+      - name: Publish build log
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          mkdir "$RUNNER_TEMP/logs" && cd "$RUNNER_TEMP/logs"
+          cp "$RUNNER_TEMP/build.log" build.log 2>/dev/null || echo "no build log produced" > build.log
+          printf 'status=%s\nrun=%s\nsha=%s\n' "$JOB_STATUS" "$GITHUB_RUN_NUMBER" "$GITHUB_SHA" > status.txt
+          git init -q -b ci-logs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Build $GITHUB_RUN_NUMBER: $JOB_STATUS"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-logs
+
+      - name: Publish APK as a release
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk "ci-lab-$GITHUB_RUN_NUMBER.apk"
+          gh release create "build-$GITHUB_RUN_NUMBER" "ci-lab-$GITHUB_RUN_NUMBER.apk" \
+            --target "$GITHUB_SHA" \
+            --title "CI Lab build $GITHUB_RUN_NUMBER" \
+            --notes "Debug APK built from $GITHUB_SHA"

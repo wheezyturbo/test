@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -25,21 +25,51 @@ jobs:
           java-version: 17
 
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
 
-      - name: Build release APK
+      - name: Test and build release APKs
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace assembleRelease 2>&1 | tee "$RUNNER_TEMP/build.log"
+          mkdir -p "$RUNNER_TEMP/logs"
+          ./gradlew --no-daemon --continue testReleaseUnitTest assembleRelease 2>&1 | tee "$RUNNER_TEMP/logs/build.log"
 
-      # Publish the result to the ci-logs branch so the build can be read with plain git.
+      - name: Collect APKs
+        run: |
+          mkdir apks
+          for f in */build/outputs/apk/release/*-release.apk; do cp "$f" "apks/${f%%/*}.apk"; done
+          ls -l apks
+
+      - name: Allow hardware acceleration for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Walk through every app on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          ram-size: 4096M
+          enable-hw-keyboard: true
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated
+          script: bash -c 'set -o pipefail; python3 ci/smoke.py "$RUNNER_TEMP/shots" 2>&1 | tee "$RUNNER_TEMP/logs/smoke.log"'
+
+      # Publish logs and screenshots to the ci-logs branch so the build can be read with plain git.
       - name: Publish build log
         if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           JOB_STATUS: ${{ job.status }}
         run: |
-          mkdir "$RUNNER_TEMP/logs" && cd "$RUNNER_TEMP/logs"
-          cp "$RUNNER_TEMP/build.log" build.log 2>/dev/null || echo "no build log produced" > build.log
+          mkdir -p "$RUNNER_TEMP/logs/shots" && cd "$RUNNER_TEMP/logs"
+          for f in "$RUNNER_TEMP"/shots/*.png; do
+            [ -e "$f" ] && convert "$f" -resize 540x -quality 82 "shots/$(basename "${f%.png}").jpg"
+          done
           printf 'status=%s\nrun=%s\nsha=%s\n' "$JOB_STATUS" "$GITHUB_RUN_NUMBER" "$GITHUB_SHA" > status.txt
           git init -q -b ci-logs
           git config user.name "github-actions[bot]"
@@ -48,13 +78,12 @@ jobs:
           git commit -q -m "Build $GITHUB_RUN_NUMBER: $JOB_STATUS"
           git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-logs
 
-      - name: Publish APK as a release
+      - name: Publish the APKs as a release
         if: success()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp app/build/outputs/apk/release/app-release.apk "lumen-$GITHUB_RUN_NUMBER.apk"
-          gh release create "build-$GITHUB_RUN_NUMBER" "lumen-$GITHUB_RUN_NUMBER.apk" \
+          gh release create "apps-$GITHUB_RUN_NUMBER" apks/*.apk \
             --target "$GITHUB_SHA" \
-            --title "Lumen build $GITHUB_RUN_NUMBER" \
-            --notes "APK built from $GITHUB_SHA"
+            --title "Apps, build $GITHUB_RUN_NUMBER" \
+            --notes "Every APK built from $GITHUB_SHA. Unit tests and the emulator walk-through passed."

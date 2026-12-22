@@ -1,0 +1,299 @@
+"""Installs every release APK on the running emulator, walks through it and saves screenshots.
+
+Fails if an app crashes or an expected label never appears.
+"""
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+OUT = Path(sys.argv[1])
+OUT.mkdir(parents=True, exist_ok=True)
+
+
+def adb(*args, binary=False):
+    done = subprocess.run(["adb", *args], capture_output=True, timeout=120)
+    return done.stdout if binary else done.stdout.decode(errors="replace")
+
+
+def nodes():
+    adb("shell", "rm", "-f", "/sdcard/ui.xml")
+    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+    text = adb("exec-out", "cat", "/sdcard/ui.xml")
+    if "<hierarchy" not in text:
+        return []
+    return list(ET.fromstring(text[text.index("<hierarchy"):]).iter("node"))
+
+
+def find(label, last=False):
+    """Centre of the first node whose text or description equals the label, then of one starting with it."""
+    seen = []
+    for _ in range(8):
+        everything = nodes()
+        for exact in (True, False):
+            hits = []
+            for n in everything:
+                for value in (n.get("text"), n.get("content-desc")):
+                    if value and (value == label if exact else value.startswith(label)):
+                        hits.append(n)
+                        break
+            if hits:
+                x1, y1, x2, y2 = map(int, re.findall(r"\d+", hits[-1 if last else 0].get("bounds")))
+                return (x1 + x2) // 2, (y1 + y2) // 2
+        seen = [n.get("text") or n.get("content-desc") for n in everything]
+        time.sleep(1)
+    raise AssertionError(f"'{label}' not on screen. Visible: {[s for s in seen if s]}")
+
+
+def tap(label, last=False):
+    x, y = find(label, last)
+    adb("shell", "input", "tap", str(x), str(y))
+    time.sleep(1.2)
+
+
+def hold(label, ms):
+    x, y = find(label)
+    adb("shell", "input", "swipe", str(x), str(y), str(x), str(y), str(ms))
+    time.sleep(1.5)
+
+
+def fill(label, text):
+    tap(label)
+    adb("shell", "input", "text", text.replace(" ", "%s").replace("'", "\\'"))
+    time.sleep(0.6)
+
+
+def keys(digits):
+    for d in digits:
+        tap(d, last=True)
+
+
+def back():
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(1.2)
+
+
+def swipe(x1, y1, x2, y2, ms=300):
+    w, h = map(int, re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1])
+    adb("shell", "input", "swipe", *(str(int(v)) for v in (x1 * w, y1 * h, x2 * w, y2 * h, ms)))
+    time.sleep(1.5)
+
+
+count = 0
+
+
+def shot(name):
+    global count
+    time.sleep(0.8)
+    count += 1
+    (OUT / f"{app}-{count:02d}-{name}.png").write_bytes(adb("exec-out", "screencap", "-p", binary=True))
+
+
+def tally():
+    shot("empty")
+    for who, phone in (("Priya Nair", "5550101"), ("Marco Rossi", "5550102"), ("Lena Fischer", "")):
+        tap("Add customer")
+        fill("Name", who)
+        if phone:
+            fill("Phone (optional)", phone)
+        tap("Add customer", last=True)
+        find("You gave")
+        entries = {"P": [("You gave", "1250", "Rice and oil"), ("You got", "400", "Part payment")],
+                   "M": [("You gave", "860", "Paint order")], "L": [("You got", "300", "Advance")]}[who[0]]
+        for side, amount, note in entries:
+            tap(side, last=True)
+            keys(amount)
+            fill("What for? (optional)", note)
+            if who[0] == "P" and side == "You gave":
+                shot("entry")
+            tap("Save entry")
+        if who[0] == "P":
+            shot("account")
+            tap("Remind")
+            shot("reminder")
+            back()
+        tap("Back")
+    shot("home")
+    dark(True); shot("home-dark"); dark(False)
+
+
+def evenly():
+    shot("setup")
+    fill("Money you have right now", "2400")
+    tap("Show my week")
+    tap("Bills")
+    tap("Add bill")
+    fill("Name, such as Rent", "Rent")
+    fill("Amount (", "900")
+    fill("Day it is due", "28")
+    tap("Save bill")
+    shot("bills")
+    tap("Week")
+    tap("I got paid")
+    keys("640")
+    fill("Who paid you? (optional)", "Studio job")
+    shot("paid")
+    tap("Save", last=True)
+    tap("I spent")
+    keys("85")
+    fill("What for? (optional)", "Groceries")
+    tap("Save", last=True)
+    shot("week")
+    swipe(.5, .8, .5, .3)
+    shot("week-below")
+    tap("Activity")
+    shot("activity")
+    tap("Week")
+    dark(True); shot("week-dark"); dark(False)
+
+
+def vital():
+    shot("empty")
+    tap("Edit card")
+    fill("Full name", "Sam Rivera")
+    tap("O+")
+    fill("Allergies", "Penicillin")
+    fill("Conditions", "Asthma")
+    shot("edit")
+    swipe(.5, .8, .5, .2)
+    fill("Medicines and doses", "Salbutamol inhaler")
+    tap("Save details")
+    shot("card")
+    tap("Add person")
+    fill("Name", "Alex Rivera")
+    fill("Phone", "5550100")
+    fill("Relation, such as Sister", "Partner")
+    tap("Save person")
+    swipe(.5, .8, .5, .2)
+    shot("contacts")
+    dark(True); swipe(.5, .3, .5, .9); shot("card-dark"); dark(False)
+
+
+def easy():
+    shot("empty")
+    tap("Set up")
+    for who, phone in (("Mum", "5550110"), ("Ben", "5550111"), ("Doctor", "5550112"), ("Sara", "5550113")):
+        tap("Add person")
+        fill("Name on the button, such as Mum", who)
+        fill("Phone", phone)
+        tap("Save person")
+    shot("setup")
+    tap("Back")
+    shot("home")
+    tap("Mum")
+    shot("call")
+    tap("No, go back")
+    hold("Settings. Hold for two seconds.", 2600)
+    find("People to call")
+    tap("Back")
+    swipe(.5, .8, .5, .2)
+    adb("shell", "pm", "grant", "com.wheezyturbo.easy", "android.permission.CAMERA")
+    tap("Magnifier")
+    time.sleep(3)
+    shot("magnifier")
+    back()
+    dark(True); shot("home-dark"); dark(False)
+
+
+def recall():
+    shot("empty")
+    tap("Try world capitals")
+    shot("home")
+    tap("World capitals")
+    shot("deck")
+    tap("Study")
+    shot("question")
+    tap("Show answer")
+    shot("answer")
+    tap("Knew it")
+    for grade in ("Easy", "Missed", "Knew it"):
+        tap("Show answer")
+        tap(grade)
+    shot("later")
+    back()
+    back()
+    shot("home-after")
+    dark(True); shot("home-dark"); dark(False)
+
+
+def lumen():
+    time.sleep(2)
+    shot("moods")
+    swipe(.8, .55, .2, .55)
+    shot("moods-2")
+    tap("Start Ember")
+    tap("Begin")
+    time.sleep(26)
+    shot("session")
+    tap("Close")
+    time.sleep(1)
+    tap("Pulse")
+    time.sleep(2)
+    shot("pulse")
+    find("6 to a full week")
+    tap("Flow")
+    time.sleep(2)
+    shot("flow")
+
+
+def drape():
+    shot("profile")
+    swipe(.5, .85, .5, .45)
+    shot("profile-below")
+    tap("See my looks")
+    shot("look")
+    for i in (2, 3):
+        swipe(.8, .55, .2, .55)
+        shot(f"look-{i}")
+    tap("Save look")
+    for occasion in ("Work", "Date", "Party", "Wedding"):
+        tap(occasion)
+        shot(occasion.lower())
+    tap("Cold")
+    shot("wedding-cold")
+    tap("Find this look")
+    shot("pieces")
+    tap("Main piece")
+    time.sleep(10)
+    shot("web")
+    tap("Back to looks")
+    dark(True); shot("look-dark"); dark(False)
+
+
+def kinspace():
+    from kinspace_smoke import walk
+    walk(globals())
+
+
+def dark(on):
+    adb("shell", "cmd", "uimode", "night", "yes" if on else "no")
+    time.sleep(2.5)
+
+
+failed = []
+for app in ("tally", "evenly", "vital", "easy", "recall", "lumen", "drape", "kinspace"):
+    apk = Path(f"apks/{app}.apk")
+    if not apk.exists():
+        continue
+    count = 0
+    package = f"com.wheezyturbo.{app}"
+    print(f"== {app}", flush=True)
+    print(adb("install", "-r", str(apk)).strip())
+    adb("logcat", "-c")
+    adb("shell", "am", "start", "-W", "-n", f"{package}/.MainActivity")
+    time.sleep(3)
+    try:
+        globals()[app]()
+    except Exception as e:  # keep going, so one run reports every app
+        failed.append(f"{app}: {e}")
+        shot("failure")
+        dark(False)
+    crash = adb("logcat", "-d", "-b", "crash")
+    if package in crash:
+        failed.append(f"{app} crashed:\n{crash[:5000]}")
+    adb("shell", "am", "force-stop", package)
+
+print("\n\n".join(failed) or "All apps passed")
+sys.exit(bool(failed))

@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "android-lab"
-include(":kit", ":lumen", ":tally", ":evenly", ":vital", ":easy", ":recall", ":drape")
+include(":kit", ":lumen", ":tally", ":evenly", ":vital", ":easy", ":recall", ":drape", ":kinspace")

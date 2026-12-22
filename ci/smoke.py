@@ -262,9 +262,74 @@ def drape():
     dark(True); shot("look-dark"); dark(False)
 
 
+def reach(label):
+    """Taps a label further down a sheet, scrolling to it first."""
+    for _ in range(5):
+        if any((n.get("text") or "") == label for n in nodes()):
+            break
+        swipe(.5, .55, .5, .25)
+    tap(label)
+
+
 def kinspace():
-    from kinspace_smoke import walk
-    walk(globals())
+    shot("welcome")
+    tap("Join my family")
+    shot("join")
+    back()
+    tap("Start a family")
+    fill("Family name", "Silva")
+    fill("Your name", "Ana")
+    tap("Create")
+    shot("home-empty")
+    for who, relation in (("Ben", "Son"), ("Rosa", "Grandma")):
+        reach("Add person")
+        fill("Name", who)
+        fill("Relation, such as Grandma", relation)
+        reach("Save person")
+    # A photo of an insurance card, added through the system photo picker.
+    adb("push", "ci/fixtures/insurance.png", "/sdcard/Pictures/insurance.png")
+    adb("shell", "content", "call", "--uri", "content://media", "--method", "scan_volume", "--arg", "external_primary")
+    time.sleep(4)
+    tap("Add document")
+    shot("add")
+    tap("Choose photos")
+    time.sleep(4)
+    shot("picker")
+    tap("Photo taken")
+    tap("Add")
+    time.sleep(6)
+    shot("details")
+    reach("Save document")
+    time.sleep(1)
+    adb("shell", "pm", "grant", "com.wheezyturbo.kinspace", "android.permission.POST_NOTIFICATIONS")
+    time.sleep(1)
+    if any((n.get("text") or "") == "Allow" for n in nodes()):
+        tap("Allow")
+    tap("Add document")
+    tap("Just write the details")
+    fill("Title", "School trip form")
+    tap("School")
+    reach("Save document")
+    shot("home")
+    fill("Ask, such as", "rosa insurance")
+    shot("search")
+    tap("Files")
+    shot("files")
+    tap("Harbour")
+    shot("document")
+    tap("Back")
+    tap("Dates")
+    shot("dates")
+    tap("Home")
+    tap("Family and sync")
+    tap("Start syncing")
+    time.sleep(2)
+    shot("family")
+    tap("Stop")
+    tap("Back")
+    dark(True)
+    shot("home-dark")
+    dark(False)
 
 
 def dark(on):

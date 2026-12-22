@@ -76,14 +76,15 @@ def showing(label):
 
 
 def fill(label, text):
-    """Types into a field, and again if a slow machine dropped it."""
-    for _ in range(3):
-        tap(label)
-        adb("shell", "input", "text", text.replace(" ", "%s").replace("'", "\\'"))
-        time.sleep(1.2)
+    """Types into a field and waits for all of it to land, which takes a while on a slow machine."""
+    tap(label)
+    adb("shell", "input", "text", text.replace(" ", "%s").replace("'", "\\'"))
+    end = time.time() + 60
+    while time.time() < end:
+        time.sleep(1)
         if any(text in (n.get("text") or "") for n in nodes()):
             return
-    raise AssertionError(f"Could not type '{text}' into '{label}'")
+    raise AssertionError(f"'{text}' did not land in '{label}'")
 
 
 def keys(digits):
@@ -363,10 +364,11 @@ def kinspace():
 
 
 def prepare():
-    """Keeps the on-screen keyboard and other apps' error pop-ups from getting in the way of taps."""
-    # Text is typed as key presses, so no on-screen keyboard is needed to cover the buttons.
-    for keyboard in adb("shell", "ime", "list", "-s").split():
-        adb("shell", "ime", "disable", keyboard)
+    """Makes the emulator light enough for a small build machine and keeps pop-ups away from taps."""
+    # Same layout as the full-size phone with a quarter of the pixels, because graphics run on the processor here.
+    adb("shell", "wm", "size", "540x1200")
+    adb("shell", "wm", "density", "210")
+    adb("shell", "settings", "put", "secure", "show_ime_with_hard_keyboard", "0")
     adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
     time.sleep(20)
 

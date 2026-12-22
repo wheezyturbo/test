@@ -71,10 +71,19 @@ def hold(label, ms):
     time.sleep(1.5)
 
 
+def showing(label):
+    return any(label in (n.get("text") or "", n.get("content-desc") or "") for n in nodes())
+
+
 def fill(label, text):
-    tap(label)
-    adb("shell", "input", "text", text.replace(" ", "%s").replace("'", "\\'"))
-    time.sleep(1.2)
+    """Types into a field, and again if a slow machine dropped it."""
+    for _ in range(3):
+        tap(label)
+        adb("shell", "input", "text", text.replace(" ", "%s").replace("'", "\\'"))
+        time.sleep(1.2)
+        if any(text in (n.get("text") or "") for n in nodes()):
+            return
+    raise AssertionError(f"Could not type '{text}' into '{label}'")
 
 
 def keys(digits):
@@ -237,7 +246,12 @@ def recall():
 def lumen():
     time.sleep(2)
     shot("moods")
-    swipe(.8, .55, .2, .55)
+    for _ in range(4):
+        swipe(.8, .55, .2, .55, 900)
+        if showing("Start Ember"):
+            break
+        if showing("Begin"):  # the swipe was taken as a tap
+            tap("Close")
     shot("moods-2")
     tap("Start Ember")
     tap("Begin")
@@ -350,7 +364,9 @@ def kinspace():
 
 def prepare():
     """Keeps the on-screen keyboard and other apps' error pop-ups from getting in the way of taps."""
-    adb("shell", "settings", "put", "secure", "show_ime_with_hard_keyboard", "0")
+    # Text is typed as key presses, so no on-screen keyboard is needed to cover the buttons.
+    for keyboard in adb("shell", "ime", "list", "-s").split():
+        adb("shell", "ime", "disable", keyboard)
     adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
     time.sleep(20)
 

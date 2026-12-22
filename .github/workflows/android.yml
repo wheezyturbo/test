@@ -26,10 +26,10 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build debug APK
+      - name: Build release APK
         run: |
           set -o pipefail
-          ./gradlew --no-daemon --stacktrace assembleDebug 2>&1 | tee "$RUNNER_TEMP/build.log"
+          ./gradlew --no-daemon --stacktrace assembleRelease 2>&1 | tee "$RUNNER_TEMP/build.log"
 
       # Publish the result to the ci-logs branch so the build can be read with plain git.
       - name: Publish build log
@@ -53,8 +53,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk "ci-lab-$GITHUB_RUN_NUMBER.apk"
-          gh release create "build-$GITHUB_RUN_NUMBER" "ci-lab-$GITHUB_RUN_NUMBER.apk" \
+          cp app/build/outputs/apk/release/app-release.apk "lumen-$GITHUB_RUN_NUMBER.apk"
+          gh release create "build-$GITHUB_RUN_NUMBER" "lumen-$GITHUB_RUN_NUMBER.apk" \
             --target "$GITHUB_SHA" \
-            --title "CI Lab build $GITHUB_RUN_NUMBER" \
-            --notes "Debug APK built from $GITHUB_SHA"
+            --title "Lumen build $GITHUB_RUN_NUMBER" \
+            --notes "APK built from $GITHUB_SHA"

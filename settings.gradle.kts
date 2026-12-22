@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "ci-lab"
+rootProject.name = "lumen"
 include(":app")

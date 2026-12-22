@@ -20,17 +20,22 @@ def adb(*args, binary=False):
 
 def nodes():
     adb("shell", "rm", "-f", "/sdcard/ui.xml")
-    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+    said = adb("shell", "uiautomator", "dump", "/sdcard/ui.xml", "2>&1")
     text = adb("exec-out", "cat", "/sdcard/ui.xml")
     if "<hierarchy" not in text:
+        print("No screen contents:", said.strip()[-200:], flush=True)
         return []
     return list(ET.fromstring(text[text.index("<hierarchy"):]).iter("node"))
 
 
-def find(label, last=False):
-    """Centre of the first node whose text or description equals the label, then of one starting with it."""
+def find(label, last=False, wait=90):
+    """Centre of the first node whose text or description equals the label, then of one starting with it.
+
+    The wait is long because build machines can be slow. It ends as soon as the label shows up.
+    """
     seen = []
-    for _ in range(8):
+    end = time.time() + wait
+    while time.time() < end:
         everything = nodes()
         for exact in (True, False):
             hits = []
@@ -47,8 +52,15 @@ def find(label, last=False):
     raise AssertionError(f"'{label}' not on screen. Visible: {[s for s in seen if s]}")
 
 
-def tap(label, last=False):
-    x, y = find(label, last)
+def tap(label, last=False, at=None):
+    """Taps a label. [at] is its place on screen, for when constant animation hides the screen contents."""
+    try:
+        x, y = find(label, last, 30 if at else 90)
+    except AssertionError:
+        if not at:
+            raise
+        w, h = screen()
+        x, y = int(at[0] * w), int(at[1] * h)
     adb("shell", "input", "tap", str(x), str(y))
     time.sleep(1.2)
 
@@ -62,7 +74,7 @@ def hold(label, ms):
 def fill(label, text):
     tap(label)
     adb("shell", "input", "text", text.replace(" ", "%s").replace("'", "\\'"))
-    time.sleep(0.6)
+    time.sleep(1.2)
 
 
 def keys(digits):
@@ -75,8 +87,12 @@ def back():
     time.sleep(1.2)
 
 
+def screen():
+    return map(int, re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1])
+
+
 def swipe(x1, y1, x2, y2, ms=300):
-    w, h = map(int, re.findall(r"(\d+)x(\d+)", adb("shell", "wm", "size"))[-1])
+    w, h = screen()
     adb("shell", "input", "swipe", *(str(int(v)) for v in (x1 * w, y1 * h, x2 * w, y2 * h, ms)))
     time.sleep(1.5)
 
@@ -229,11 +245,11 @@ def lumen():
     shot("session")
     tap("Close")
     time.sleep(1)
-    tap("Pulse")
+    tap("Pulse", at=(.7, .92))
     time.sleep(2)
     shot("pulse")
     find("6 to a full week")
-    tap("Flow")
+    tap("Flow", at=(.5, .92))
     time.sleep(2)
     shot("flow")
 
@@ -297,7 +313,7 @@ def kinspace():
     shot("picker")
     tap("Photo taken")
     tap("Add")
-    find("Check the details")
+    find("Check the details", wait=300)  # text reading is slow without a phone's processor
     shot("details")
     reach("Save document")
     time.sleep(1)
@@ -332,11 +348,19 @@ def kinspace():
     dark(False)
 
 
+def prepare():
+    """Keeps the on-screen keyboard and other apps' error pop-ups from getting in the way of taps."""
+    adb("shell", "settings", "put", "secure", "show_ime_with_hard_keyboard", "0")
+    adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
+    time.sleep(20)
+
+
 def dark(on):
     adb("shell", "cmd", "uimode", "night", "yes" if on else "no")
     time.sleep(2.5)
 
 
+prepare()
 failed = []
 for app in ("tally", "evenly", "vital", "easy", "recall", "lumen", "drape", "kinspace"):
     apk = Path(f"apks/{app}.apk")

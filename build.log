@@ -1,0 +1,608 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :kit:preBuild UP-TO-DATE
+> Task :kit:preReleaseBuild UP-TO-DATE
+> Task :easy:buildKotlinToolingMetadata
+> Task :drape:buildKotlinToolingMetadata
+> Task :drape:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :drape:preBuild UP-TO-DATE
+> Task :drape:preReleaseBuild UP-TO-DATE
+> Task :easy:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :easy:preBuild UP-TO-DATE
+> Task :evenly:buildKotlinToolingMetadata
+> Task :evenly:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :evenly:preBuild UP-TO-DATE
+> Task :evenly:preReleaseBuild UP-TO-DATE
+> Task :easy:preReleaseBuild UP-TO-DATE
+> Task :drape:generateReleaseResValues FROM-CACHE
+> Task :easy:generateReleaseResValues FROM-CACHE
+> Task :evenly:generateReleaseResValues FROM-CACHE
+> Task :kit:writeReleaseAarMetadata
+> Task :kit:generateReleaseResValues FROM-CACHE
+> Task :kit:generateReleaseResources FROM-CACHE
+> Task :evenly:generateReleaseResources FROM-CACHE
+> Task :drape:generateReleaseResources FROM-CACHE
+> Task :easy:generateReleaseResources FROM-CACHE
+> Task :kit:packageReleaseResources FROM-CACHE
+> Task :kit:extractDeepLinksRelease FROM-CACHE
+> Task :kit:processReleaseManifest FROM-CACHE
+> Task :kit:parseReleaseLocalResources FROM-CACHE
+> Task :kit:generateReleaseRFile FROM-CACHE
+> Task :kit:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :easy:checkReleaseAarMetadata
+> Task :evenly:checkReleaseAarMetadata
+> Task :drape:checkReleaseAarMetadata
+> Task :easy:mapReleaseSourceSetPaths
+> Task :evenly:mapReleaseSourceSetPaths
+> Task :drape:mapReleaseSourceSetPaths
+> Task :evenly:mergeReleaseResources FROM-CACHE
+> Task :drape:mergeReleaseResources FROM-CACHE
+> Task :evenly:packageReleaseResources FROM-CACHE
+> Task :evenly:parseReleaseLocalResources FROM-CACHE
+> Task :drape:packageReleaseResources FROM-CACHE
+> Task :drape:parseReleaseLocalResources FROM-CACHE
+> Task :evenly:createReleaseCompatibleScreenManifests
+> Task :drape:createReleaseCompatibleScreenManifests
+> Task :drape:extractDeepLinksRelease FROM-CACHE
+> Task :evenly:extractDeepLinksRelease FROM-CACHE
+> Task :easy:mergeReleaseResources FROM-CACHE
+> Task :easy:packageReleaseResources FROM-CACHE
+> Task :easy:parseReleaseLocalResources FROM-CACHE
+> Task :easy:createReleaseCompatibleScreenManifests
+> Task :easy:extractDeepLinksRelease FROM-CACHE
+> Task :drape:processReleaseMainManifest
+> Task :evenly:processReleaseMainManifest
+> Task :easy:processReleaseMainManifest
+> Task :kit:javaPreCompileRelease FROM-CACHE
+> Task :drape:processReleaseManifest
+> Task :evenly:processReleaseManifest
+> Task :easy:processReleaseManifest
+> Task :drape:processReleaseManifestForPackage
+> Task :evenly:processReleaseManifestForPackage
+> Task :easy:processReleaseManifestForPackage
+> Task :drape:processReleaseResources
+> Task :evenly:processReleaseResources
+> Task :easy:javaPreCompileRelease FROM-CACHE
+> Task :easy:preReleaseUnitTestBuild UP-TO-DATE
+> Task :drape:javaPreCompileRelease FROM-CACHE
+> Task :drape:preReleaseUnitTestBuild UP-TO-DATE
+> Task :easy:javaPreCompileReleaseUnitTest FROM-CACHE
+> Task :drape:javaPreCompileReleaseUnitTest FROM-CACHE
+> Task :evenly:javaPreCompileRelease FROM-CACHE
+> Task :evenly:preReleaseUnitTestBuild UP-TO-DATE
+> Task :kinspace:buildKotlinToolingMetadata
+> Task :kinspace:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :kinspace:preBuild UP-TO-DATE
+> Task :evenly:javaPreCompileReleaseUnitTest FROM-CACHE
+> Task :kinspace:preReleaseBuild UP-TO-DATE
+> Task :kit:preReleaseUnitTestBuild UP-TO-DATE
+> Task :kit:generateReleaseUnitTestStubRFile FROM-CACHE
+> Task :kit:javaPreCompileReleaseUnitTest FROM-CACHE
+> Task :lumen:buildKotlinToolingMetadata
+> Task :lumen:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :lumen:preBuild UP-TO-DATE
+> Task :lumen:preReleaseBuild UP-TO-DATE
+> Task :easy:processReleaseResources
+> Task :lumen:generateReleaseResValues FROM-CACHE
+> Task :lumen:mapReleaseSourceSetPaths
+> Task :lumen:generateReleaseResources FROM-CACHE
+> Task :lumen:checkReleaseAarMetadata
+> Task :recall:buildKotlinToolingMetadata
+> Task :recall:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :recall:preBuild UP-TO-DATE
+> Task :recall:preReleaseBuild UP-TO-DATE
+> Task :kinspace:checkReleaseAarMetadata
+> Task :kinspace:generateReleaseResValues FROM-CACHE
+> Task :recall:checkReleaseAarMetadata
+> Task :lumen:mergeReleaseResources FROM-CACHE
+> Task :recall:generateReleaseResValues FROM-CACHE
+> Task :kinspace:mapReleaseSourceSetPaths
+> Task :kinspace:generateReleaseResources FROM-CACHE
+> Task :lumen:packageReleaseResources FROM-CACHE
+> Task :recall:mapReleaseSourceSetPaths
+> Task :lumen:parseReleaseLocalResources FROM-CACHE
+> Task :recall:generateReleaseResources FROM-CACHE
+> Task :lumen:createReleaseCompatibleScreenManifests
+> Task :lumen:extractDeepLinksRelease FROM-CACHE
+> Task :recall:mergeReleaseResources FROM-CACHE
+> Task :lumen:processReleaseMainManifest
+> Task :kinspace:mergeReleaseResources FROM-CACHE
+> Task :recall:packageReleaseResources FROM-CACHE
+> Task :kinspace:packageReleaseResources FROM-CACHE
+> Task :lumen:processReleaseManifest
+> Task :recall:parseReleaseLocalResources FROM-CACHE
+> Task :lumen:processReleaseManifestForPackage
+> Task :kinspace:parseReleaseLocalResources FROM-CACHE
+> Task :recall:createReleaseCompatibleScreenManifests
+> Task :kinspace:createReleaseCompatibleScreenManifests
+> Task :recall:extractDeepLinksRelease FROM-CACHE
+> Task :kinspace:extractDeepLinksRelease FROM-CACHE
+> Task :recall:processReleaseMainManifest
+> Task :lumen:javaPreCompileRelease FROM-CACHE
+> Task :lumen:preReleaseUnitTestBuild UP-TO-DATE
+> Task :lumen:javaPreCompileReleaseUnitTest FROM-CACHE
+> Task :recall:processReleaseManifest
+> Task :recall:processReleaseManifestForPackage
+> Task :kinspace:processReleaseMainManifest
+> Task :kinspace:processReleaseManifest
+> Task :kinspace:processReleaseManifestForPackage
+> Task :lumen:processReleaseResources
+> Task :kinspace:javaPreCompileRelease FROM-CACHE
+> Task :kinspace:preReleaseUnitTestBuild UP-TO-DATE
+> Task :kinspace:javaPreCompileReleaseUnitTest FROM-CACHE
+> Task :recall:javaPreCompileRelease FROM-CACHE
+> Task :recall:preReleaseUnitTestBuild UP-TO-DATE
+> Task :recall:javaPreCompileReleaseUnitTest FROM-CACHE
+> Task :tally:buildKotlinToolingMetadata
+> Task :tally:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :tally:preBuild UP-TO-DATE
+> Task :tally:preReleaseBuild UP-TO-DATE
+> Task :tally:checkReleaseAarMetadata
+> Task :tally:generateReleaseResValues FROM-CACHE
+> Task :tally:mapReleaseSourceSetPaths
+> Task :tally:generateReleaseResources FROM-CACHE
+> Task :recall:processReleaseResources
+> Task :tally:mergeReleaseResources FROM-CACHE
+> Task :vital:buildKotlinToolingMetadata
+> Task :vital:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :vital:preBuild UP-TO-DATE
+> Task :tally:packageReleaseResources FROM-CACHE
+> Task :vital:preReleaseBuild UP-TO-DATE
+> Task :tally:parseReleaseLocalResources FROM-CACHE
+> Task :tally:createReleaseCompatibleScreenManifests
+> Task :tally:extractDeepLinksRelease FROM-CACHE
+> Task :vital:checkReleaseAarMetadata
+> Task :tally:processReleaseMainManifest
+> Task :vital:generateReleaseResValues FROM-CACHE
+> Task :tally:processReleaseManifest
+> Task :tally:processReleaseManifestForPackage
+> Task :vital:mapReleaseSourceSetPaths
+> Task :vital:generateReleaseResources FROM-CACHE
+> Task :vital:mergeReleaseResources FROM-CACHE
+> Task :tally:javaPreCompileRelease FROM-CACHE
+> Task :tally:preReleaseUnitTestBuild UP-TO-DATE
+> Task :tally:javaPreCompileReleaseUnitTest FROM-CACHE
+> Task :vital:packageReleaseResources FROM-CACHE
+> Task :vital:parseReleaseLocalResources FROM-CACHE
+> Task :vital:createReleaseCompatibleScreenManifests
+> Task :vital:extractDeepLinksRelease FROM-CACHE
+> Task :kinspace:processReleaseResources
+> Task :drape:extractProguardFiles
+> Task :tally:processReleaseResources
+> Task :kit:extractProguardFiles
+> Task :vital:processReleaseMainManifest
+> Task :kit:prepareLintJarForPublish
+> Task :vital:processReleaseManifest
+> Task :drape:mergeReleaseJniLibFolders
+> Task :kit:mergeReleaseJniLibFolders
+> Task :vital:processReleaseManifestForPackage
+> Task :kit:mergeReleaseNativeLibs NO-SOURCE
+> Task :kit:stripReleaseDebugSymbols NO-SOURCE
+> Task :kit:copyReleaseJniLibsProjectAndLocalJars
+> Task :vital:javaPreCompileRelease FROM-CACHE
+> Task :vital:preReleaseUnitTestBuild UP-TO-DATE
+> Task :vital:javaPreCompileReleaseUnitTest FROM-CACHE
+> Task :kit:extractDeepLinksForAarRelease FROM-CACHE
+> Task :kit:mergeReleaseShaders
+> Task :kit:compileReleaseShaders NO-SOURCE
+> Task :kit:generateReleaseAssets UP-TO-DATE
+> Task :kit:packageReleaseAssets
+> Task :kit:prepareReleaseArtProfile
+> Task :drape:checkReleaseDuplicateClasses
+> Task :kit:writeReleaseLintModelMetadata
+> Task :kit:copyReleaseJniLibsProjectOnly
+> Task :easy:extractProguardFiles
+> Task :easy:mergeReleaseJniLibFolders
+> Task :drape:mergeReleaseArtProfile
+> Task :drape:mergeReleaseNativeLibs
+> Task :easy:mergeReleaseNativeLibs
+
+> Task :drape:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libimage_processing_util_jni.so, libsurface_util_jni.so.
+
+> Task :drape:extractReleaseNativeSymbolTables FROM-CACHE
+
+> Task :easy:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libimage_processing_util_jni.so, libsurface_util_jni.so.
+
+> Task :drape:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :easy:extractReleaseNativeSymbolTables FROM-CACHE
+> Task :drape:mergeReleaseStartupProfile
+> Task :easy:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :drape:mergeReleaseShaders
+> Task :drape:compileReleaseShaders NO-SOURCE
+> Task :drape:generateReleaseAssets UP-TO-DATE
+> Task :vital:processReleaseResources
+> Task :evenly:extractProguardFiles
+> Task :evenly:mergeReleaseJniLibFolders
+> Task :drape:mergeReleaseAssets
+> Task :drape:compressReleaseAssets FROM-CACHE
+> Task :evenly:mergeReleaseNativeLibs
+> Task :easy:checkReleaseDuplicateClasses
+
+> Task :evenly:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+> Task :easy:mergeReleaseArtProfile
+> Task :evenly:extractReleaseNativeSymbolTables FROM-CACHE
+> Task :easy:mergeReleaseStartupProfile
+> Task :evenly:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :easy:mergeReleaseShaders
+> Task :easy:compileReleaseShaders NO-SOURCE
+> Task :easy:generateReleaseAssets UP-TO-DATE
+> Task :evenly:checkReleaseDuplicateClasses
+> Task :easy:mergeReleaseAssets
+> Task :evenly:mergeReleaseArtProfile
+> Task :easy:compressReleaseAssets FROM-CACHE
+> Task :evenly:mergeReleaseStartupProfile
+> Task :evenly:mergeReleaseShaders
+> Task :evenly:compileReleaseShaders NO-SOURCE
+> Task :evenly:generateReleaseAssets UP-TO-DATE
+> Task :evenly:mergeReleaseAssets
+> Task :evenly:compressReleaseAssets FROM-CACHE
+> Task :drape:extractReleaseVersionControlInfo
+> Task :easy:extractReleaseVersionControlInfo
+> Task :evenly:extractReleaseVersionControlInfo
+> Task :drape:convertLinkedResourcesToProtoRelease
+> Task :evenly:convertLinkedResourcesToProtoRelease
+> Task :easy:convertLinkedResourcesToProtoRelease
+> Task :drape:collectReleaseDependencies
+> Task :easy:collectReleaseDependencies
+> Task :evenly:collectReleaseDependencies
+> Task :easy:sdkReleaseDependencyData
+> Task :evenly:sdkReleaseDependencyData
+> Task :drape:sdkReleaseDependencyData
+> Task :evenly:validateSigningRelease
+
+> Task :kit:compileReleaseKotlin
+e: The daemon has terminated unexpectedly on startup attempt #1 with error code: 0. The daemon process output:
+    1. Kotlin compile daemon is ready
+
+> Task :easy:validateSigningRelease
+> Task :drape:validateSigningRelease
+> Task :evenly:writeReleaseAppMetadata
+> Task :easy:writeReleaseAppMetadata
+> Task :drape:writeReleaseAppMetadata
+> Task :drape:writeReleaseSigningConfigVersions
+> Task :easy:writeReleaseSigningConfigVersions
+> Task :evenly:writeReleaseSigningConfigVersions
+> Task :kit:mapReleaseSourceSetPaths
+> Task :kinspace:extractProguardFiles
+> Task :lumen:extractProguardFiles
+> Task :lumen:mergeReleaseJniLibFolders
+> Task :kinspace:mergeReleaseJniLibFolders
+> Task :lumen:mergeReleaseNativeLibs
+
+> Task :lumen:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+> Task :kit:mergeReleaseResources FROM-CACHE
+> Task :kit:verifyReleaseResources FROM-CACHE
+> Task :kinspace:checkReleaseDuplicateClasses
+> Task :lumen:extractReleaseNativeSymbolTables FROM-CACHE
+> Task :lumen:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :kinspace:mergeReleaseArtProfile
+> Task :kinspace:mergeReleaseStartupProfile
+> Task :kinspace:mergeReleaseShaders
+> Task :lumen:checkReleaseDuplicateClasses
+> Task :kinspace:compileReleaseShaders NO-SOURCE
+> Task :kinspace:generateReleaseAssets UP-TO-DATE
+> Task :lumen:mergeReleaseArtProfile
+> Task :lumen:mergeReleaseStartupProfile
+> Task :kinspace:mergeReleaseNativeLibs
+> Task :lumen:mergeReleaseShaders
+> Task :lumen:compileReleaseShaders NO-SOURCE
+> Task :recall:extractProguardFiles
+> Task :lumen:generateReleaseAssets UP-TO-DATE
+> Task :recall:mergeReleaseJniLibFolders
+> Task :lumen:mergeReleaseAssets
+> Task :lumen:compressReleaseAssets FROM-CACHE
+> Task :recall:mergeReleaseNativeLibs
+
+> Task :recall:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+> Task :kinspace:mergeReleaseAssets
+> Task :lumen:extractReleaseVersionControlInfo
+> Task :recall:extractReleaseNativeSymbolTables FROM-CACHE
+> Task :kinspace:compressReleaseAssets FROM-CACHE
+> Task :kinspace:extractReleaseVersionControlInfo
+
+> Task :kinspace:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libmlkit_google_ocr_pipeline.so.
+
+> Task :kinspace:extractReleaseNativeSymbolTables FROM-CACHE
+> Task :kinspace:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :lumen:convertLinkedResourcesToProtoRelease
+> Task :lumen:collectReleaseDependencies
+> Task :lumen:sdkReleaseDependencyData
+> Task :kinspace:collectReleaseDependencies
+> Task :lumen:validateSigningRelease
+> Task :lumen:writeReleaseAppMetadata
+> Task :recall:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :lumen:writeReleaseSigningConfigVersions
+> Task :tally:extractProguardFiles
+> Task :kinspace:convertLinkedResourcesToProtoRelease
+> Task :tally:mergeReleaseJniLibFolders
+> Task :recall:mergeReleaseArtProfile
+> Task :recall:mergeReleaseStartupProfile
+> Task :recall:checkReleaseDuplicateClasses
+> Task :recall:mergeReleaseShaders
+> Task :kinspace:sdkReleaseDependencyData
+> Task :recall:compileReleaseShaders NO-SOURCE
+> Task :kinspace:validateSigningRelease
+> Task :recall:generateReleaseAssets UP-TO-DATE
+> Task :kinspace:writeReleaseAppMetadata
+> Task :kinspace:writeReleaseSigningConfigVersions
+> Task :recall:mergeReleaseAssets
+> Task :tally:mergeReleaseNativeLibs
+> Task :recall:compressReleaseAssets FROM-CACHE
+> Task :recall:extractReleaseVersionControlInfo
+> Task :vital:extractProguardFiles
+> Task :vital:mergeReleaseJniLibFolders
+> Task :tally:checkReleaseDuplicateClasses
+
+> Task :tally:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+> Task :tally:extractReleaseNativeSymbolTables FROM-CACHE
+> Task :tally:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :tally:mergeReleaseArtProfile
+> Task :tally:mergeReleaseStartupProfile
+> Task :tally:mergeReleaseShaders
+> Task :tally:compileReleaseShaders NO-SOURCE
+> Task :tally:generateReleaseAssets UP-TO-DATE
+> Task :tally:mergeReleaseAssets
+> Task :tally:compressReleaseAssets FROM-CACHE
+> Task :tally:extractReleaseVersionControlInfo
+> Task :recall:collectReleaseDependencies
+> Task :recall:sdkReleaseDependencyData
+> Task :recall:convertLinkedResourcesToProtoRelease
+> Task :recall:validateSigningRelease
+> Task :recall:writeReleaseAppMetadata
+> Task :recall:writeReleaseSigningConfigVersions
+> Task :vital:mergeReleaseNativeLibs
+
+> Task :vital:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so.
+
+> Task :vital:extractReleaseNativeSymbolTables FROM-CACHE
+> Task :vital:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :vital:checkReleaseDuplicateClasses
+> Task :tally:collectReleaseDependencies
+> Task :vital:mergeReleaseArtProfile
+> Task :vital:mergeReleaseStartupProfile
+> Task :tally:sdkReleaseDependencyData
+> Task :tally:validateSigningRelease
+> Task :vital:mergeReleaseShaders
+> Task :vital:compileReleaseShaders NO-SOURCE
+> Task :vital:generateReleaseAssets UP-TO-DATE
+> Task :tally:convertLinkedResourcesToProtoRelease
+> Task :tally:writeReleaseAppMetadata
+> Task :tally:writeReleaseSigningConfigVersions
+> Task :vital:mergeReleaseAssets
+> Task :vital:compressReleaseAssets FROM-CACHE
+> Task :vital:extractReleaseVersionControlInfo
+> Task :vital:collectReleaseDependencies
+> Task :vital:sdkReleaseDependencyData
+> Task :vital:convertLinkedResourcesToProtoRelease
+> Task :vital:validateSigningRelease
+> Task :vital:writeReleaseAppMetadata
+> Task :vital:writeReleaseSigningConfigVersions
+> Task :kit:compileReleaseJavaWithJavac NO-SOURCE
+> Task :kit:processReleaseJavaRes
+> Task :kit:bundleLibRuntimeToJarRelease
+> Task :kit:bundleLibCompileToJarRelease
+> Task :kit:generateReleaseLintModel
+> Task :easy:compileReleaseKotlin
+> Task :easy:compileReleaseJavaWithJavac NO-SOURCE
+> Task :easy:bundleReleaseClassesToRuntimeJar
+> Task :easy:bundleReleaseClassesToCompileJar
+> Task :easy:compileReleaseUnitTestKotlin
+> Task :easy:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :easy:processReleaseJavaRes
+> Task :easy:processReleaseUnitTestJavaRes
+> Task :evenly:compileReleaseKotlin
+> Task :evenly:compileReleaseJavaWithJavac NO-SOURCE
+> Task :evenly:bundleReleaseClassesToRuntimeJar
+> Task :evenly:bundleReleaseClassesToCompileJar
+> Task :drape:compileReleaseKotlin
+> Task :drape:compileReleaseJavaWithJavac NO-SOURCE
+> Task :drape:bundleReleaseClassesToRuntimeJar
+> Task :drape:bundleReleaseClassesToCompileJar
+> Task :evenly:compileReleaseUnitTestKotlin
+> Task :drape:processReleaseJavaRes
+> Task :evenly:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :evenly:processReleaseJavaRes
+> Task :evenly:processReleaseUnitTestJavaRes
+> Task :easy:testReleaseUnitTest
+> Task :kit:compileReleaseUnitTestKotlin NO-SOURCE
+> Task :kit:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :kit:processReleaseUnitTestJavaRes NO-SOURCE
+> Task :kit:testReleaseUnitTest NO-SOURCE
+> Task :drape:compileReleaseUnitTestKotlin
+> Task :drape:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :drape:processReleaseUnitTestJavaRes
+> Task :evenly:testReleaseUnitTest
+> Task :drape:testReleaseUnitTest
+> Task :kinspace:compileReleaseKotlin
+> Task :kinspace:compileReleaseJavaWithJavac NO-SOURCE
+> Task :kinspace:bundleReleaseClassesToRuntimeJar
+> Task :kinspace:bundleReleaseClassesToCompileJar
+> Task :tally:compileReleaseKotlin
+> Task :kinspace:processReleaseJavaRes
+> Task :lumen:compileReleaseKotlin
+> Task :tally:compileReleaseJavaWithJavac NO-SOURCE
+> Task :lumen:compileReleaseJavaWithJavac NO-SOURCE
+> Task :tally:bundleReleaseClassesToRuntimeJar
+> Task :recall:compileReleaseKotlin
+> Task :lumen:bundleReleaseClassesToRuntimeJar
+> Task :lumen:bundleReleaseClassesToCompileJar
+> Task :recall:compileReleaseJavaWithJavac NO-SOURCE
+> Task :lumen:processReleaseJavaRes
+> Task :tally:bundleReleaseClassesToCompileJar
+> Task :recall:bundleReleaseClassesToRuntimeJar
+> Task :recall:bundleReleaseClassesToCompileJar
+> Task :recall:processReleaseJavaRes
+> Task :kinspace:compileReleaseUnitTestKotlin
+> Task :kinspace:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :kinspace:processReleaseUnitTestJavaRes
+> Task :lumen:compileReleaseUnitTestKotlin
+> Task :lumen:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :lumen:processReleaseUnitTestJavaRes
+> Task :tally:compileReleaseUnitTestKotlin
+> Task :tally:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :tally:processReleaseJavaRes
+> Task :tally:processReleaseUnitTestJavaRes
+> Task :recall:compileReleaseUnitTestKotlin
+> Task :recall:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :recall:processReleaseUnitTestJavaRes
+> Task :lumen:testReleaseUnitTest
+> Task :recall:testReleaseUnitTest
+> Task :kit:createFullJarRelease
+> Task :drape:generateReleaseLintVitalReportModel
+> Task :tally:testReleaseUnitTest
+> Task :kinspace:testReleaseUnitTest
+> Task :drape:mergeReleaseGeneratedProguardFiles
+> Task :kit:extractReleaseAnnotations
+> Task :kit:mergeReleaseGeneratedProguardFiles
+> Task :kit:mergeReleaseConsumerProguardFiles
+> Task :kit:mergeReleaseJavaResource
+> Task :kit:syncReleaseLibJars
+> Task :kit:bundleReleaseLocalLintAar
+> Task :drape:expandReleaseArtProfileWildcards
+> Task :easy:generateReleaseLintVitalReportModel
+> Task :kit:generateReleaseLintVitalModel
+> Task :kit:exportReleaseConsumerProguardFiles
+> Task :drape:mergeReleaseJavaResource
+> Task :easy:expandReleaseArtProfileWildcards
+> Task :easy:mergeReleaseGeneratedProguardFiles
+> Task :vital:compileReleaseKotlin
+> Task :vital:compileReleaseJavaWithJavac NO-SOURCE
+> Task :vital:bundleReleaseClassesToRuntimeJar
+> Task :vital:bundleReleaseClassesToCompileJar
+> Task :easy:mergeReleaseJavaResource
+> Task :vital:processReleaseJavaRes
+> Task :evenly:generateReleaseLintVitalReportModel
+> Task :vital:compileReleaseUnitTestKotlin
+> Task :vital:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :vital:processReleaseUnitTestJavaRes
+> Task :vital:testReleaseUnitTest
+> Task :evenly:mergeReleaseGeneratedProguardFiles
+> Task :evenly:expandReleaseArtProfileWildcards
+> Task :kinspace:generateReleaseLintVitalReportModel
+> Task :evenly:mergeReleaseJavaResource
+> Task :kinspace:mergeReleaseGeneratedProguardFiles
+> Task :kinspace:expandReleaseArtProfileWildcards
+> Task :kit:bundleReleaseAar
+> Task :kit:assembleRelease
+> Task :lumen:generateReleaseLintVitalReportModel
+> Task :kinspace:mergeReleaseJavaResource
+> Task :lumen:mergeReleaseGeneratedProguardFiles
+> Task :lumen:expandReleaseArtProfileWildcards
+> Task :recall:generateReleaseLintVitalReportModel
+> Task :recall:expandReleaseArtProfileWildcards
+> Task :recall:mergeReleaseGeneratedProguardFiles
+> Task :lumen:mergeReleaseJavaResource
+> Task :tally:generateReleaseLintVitalReportModel
+> Task :recall:mergeReleaseJavaResource
+> Task :tally:mergeReleaseGeneratedProguardFiles
+> Task :tally:expandReleaseArtProfileWildcards
+> Task :vital:generateReleaseLintVitalReportModel
+> Task :tally:mergeReleaseJavaResource
+> Task :vital:mergeReleaseGeneratedProguardFiles
+> Task :vital:expandReleaseArtProfileWildcards
+> Task :vital:mergeReleaseJavaResource
+> Task :kit:lintVitalAnalyzeRelease
+> Task :drape:minifyReleaseWithR8
+> Task :easy:lintVitalAnalyzeRelease
+> Task :easy:lintVitalReportRelease
+> Task :easy:lintVitalRelease
+> Task :evenly:lintVitalAnalyzeRelease
+> Task :evenly:lintVitalReportRelease
+> Task :evenly:lintVitalRelease
+> Task :drape:lintVitalAnalyzeRelease
+> Task :drape:lintVitalReportRelease
+> Task :drape:lintVitalRelease
+> Task :lumen:lintVitalAnalyzeRelease
+> Task :lumen:lintVitalReportRelease
+> Task :lumen:lintVitalRelease
+> Task :recall:lintVitalAnalyzeRelease
+> Task :recall:lintVitalReportRelease
+> Task :recall:lintVitalRelease
+> Task :tally:lintVitalAnalyzeRelease
+> Task :tally:lintVitalReportRelease
+> Task :tally:lintVitalRelease
+> Task :vital:lintVitalAnalyzeRelease
+> Task :vital:lintVitalReportRelease
+> Task :vital:lintVitalRelease
+> Task :kinspace:lintVitalAnalyzeRelease
+> Task :kinspace:lintVitalReportRelease
+> Task :kinspace:lintVitalRelease
+> Task :drape:compileReleaseArtProfile
+> Task :drape:shrinkReleaseRes
+> Task :drape:convertShrunkResourcesToBinaryRelease
+> Task :drape:optimizeReleaseResources
+> Task :drape:packageRelease
+> Task :drape:createReleaseApkListingFileRedirect
+> Task :drape:assembleRelease
+> Task :easy:minifyReleaseWithR8
+> Task :easy:compileReleaseArtProfile
+> Task :easy:shrinkReleaseRes
+> Task :easy:convertShrunkResourcesToBinaryRelease
+> Task :easy:optimizeReleaseResources
+> Task :easy:packageRelease
+> Task :easy:createReleaseApkListingFileRedirect
+> Task :easy:assembleRelease
+> Task :evenly:minifyReleaseWithR8
+> Task :evenly:compileReleaseArtProfile
+> Task :evenly:shrinkReleaseRes
+> Task :evenly:convertShrunkResourcesToBinaryRelease
+> Task :evenly:optimizeReleaseResources
+> Task :evenly:packageRelease
+> Task :evenly:createReleaseApkListingFileRedirect
+> Task :evenly:assembleRelease
+> Task :kinspace:minifyReleaseWithR8
+> Task :kinspace:compileReleaseArtProfile
+> Task :kinspace:shrinkReleaseRes
+> Task :kinspace:convertShrunkResourcesToBinaryRelease
+> Task :kinspace:optimizeReleaseResources
+> Task :kinspace:packageRelease
+> Task :kinspace:createReleaseApkListingFileRedirect
+> Task :kinspace:assembleRelease
+> Task :lumen:minifyReleaseWithR8
+> Task :lumen:compileReleaseArtProfile
+> Task :lumen:shrinkReleaseRes
+> Task :lumen:convertShrunkResourcesToBinaryRelease
+> Task :lumen:optimizeReleaseResources
+> Task :lumen:packageRelease
+> Task :lumen:createReleaseApkListingFileRedirect
+> Task :lumen:assembleRelease
+> Task :recall:minifyReleaseWithR8
+> Task :recall:compileReleaseArtProfile
+> Task :recall:shrinkReleaseRes
+> Task :recall:convertShrunkResourcesToBinaryRelease
+> Task :recall:optimizeReleaseResources
+> Task :recall:packageRelease
+> Task :recall:createReleaseApkListingFileRedirect
+> Task :recall:assembleRelease
+> Task :tally:minifyReleaseWithR8
+> Task :tally:compileReleaseArtProfile
+> Task :tally:shrinkReleaseRes
+> Task :tally:convertShrunkResourcesToBinaryRelease
+> Task :tally:optimizeReleaseResources
+> Task :tally:packageRelease
+> Task :tally:createReleaseApkListingFileRedirect
+> Task :tally:assembleRelease
+> Task :vital:minifyReleaseWithR8
+> Task :vital:compileReleaseArtProfile
+> Task :vital:shrinkReleaseRes
+> Task :vital:convertShrunkResourcesToBinaryRelease
+> Task :vital:optimizeReleaseResources
+> Task :vital:packageRelease
+> Task :vital:createReleaseApkListingFileRedirect
+> Task :vital:assembleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797938783540.json
+
+BUILD SUCCESSFUL in 6m 27s
+480 actionable tasks: 387 executed, 93 from cache

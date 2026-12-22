@@ -97,7 +97,7 @@ class LockActivity : ComponentActivity() {
             VitalTheme {
                 Box(Modifier.fillMaxSize().background(palette.bg)) {
                     Column(
-                        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding()
+                        Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState())
                             .navigationBarsPadding().padding(18.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {

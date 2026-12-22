@@ -32,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
 import com.wheezyturbo.kit.CardShape
 import com.wheezyturbo.kit.Empty
@@ -61,7 +62,7 @@ fun DeckScreen(deck: Deck, update: Update, snack: Snack, onStudy: () -> Unit, on
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
             Modifier.fillMaxSize().statusBarsPadding(),
-            contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 130.dp),
+            contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 150.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             item {
@@ -113,10 +114,12 @@ fun DeckScreen(deck: Deck, update: Update, snack: Snack, onStudy: () -> Unit, on
             }
         }
         Row(
-            Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(horizontal = 18.dp, vertical = 16.dp),
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                .background(Brush.verticalGradient(0f to palette.bg.copy(alpha = 0f), 0.35f to palette.bg))
+                .navigationBarsPadding().padding(start = 18.dp, end = 18.dp, top = 40.dp, bottom = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Pill("Add card", Modifier.weight(1f), Icons.Rounded.Add, palette.raised, palette.ink, height = 62) { adding = true }
+            Pill("Add card", Modifier.weight(1f), Icons.Rounded.Add, palette.surface, palette.ink, height = 62) { adding = true }
             if (due > 0) Pill("Study $due", Modifier.weight(1f), Icons.Rounded.PlayArrow, height = 62, onClick = onStudy)
         }
     }

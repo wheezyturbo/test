@@ -95,7 +95,7 @@ fun CardScreen(card: Card, update: Update, snack: Snack, onView: (String) -> Uni
     var addingPhoto by remember { mutableStateOf(false) }
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding()
+        Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).navigationBarsPadding()
             .padding(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 40.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -224,7 +224,7 @@ fun ContactRow(contact: Contact, onEdit: (() -> Unit)?, onCall: () -> Unit) {
 private fun DocumentTile(doc: Document, modifier: Modifier, onClick: () -> Unit) {
     val photo by rememberPhoto(doc.id, thumb = true)
     Column(modifier.press(onClick = onClick)) {
-        Box(Modifier.fillMaxWidth().aspectRatio(1.25f).clip(CardShape).background(palette.raised)) {
+        Box(Modifier.fillMaxWidth().aspectRatio(1.25f).clip(CardShape).background(palette.surface)) {
             photo?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
         }
         T(doc.title, Modifier.padding(start = 6.dp, top = 6.dp), weight = 600, maxLines = 1)

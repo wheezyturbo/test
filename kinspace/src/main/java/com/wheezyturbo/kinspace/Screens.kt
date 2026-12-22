@@ -110,7 +110,7 @@ fun HomeScreen(kin: Kin) {
                 RoundIcon(Icons.Rounded.Diversity1, "Family and sync") { kin.go("family") }
             }
         }
-        item { Field(query, { query = it }, "Ask, such as: Mum's passport, or expiring soon", size = 19) }
+        item { Field(query, { query = it }, "Search, such as Mum's passport") }
         if (query.isNotBlank()) {
             val hits = v.search(query, today)
             item { Heading(if (hits.isEmpty()) "Nothing matches yet" else if (hits.size == 1) "1 match" else "${hits.size} matches") }
@@ -189,7 +189,7 @@ private fun PeopleGrid(kin: Kin, onAdd: () -> Unit) {
                     val shape = RoundedCornerShape(34.dp)
                     if (m == null) {
                         Column(
-                            Modifier.weight(1f).rise(r * 2 + c).press(onClick = onAdd).height(148.dp).clip(shape).background(palette.raised).padding(20.dp),
+                            Modifier.weight(1f).rise(r * 2 + c).press(onClick = onAdd).height(148.dp).clip(shape).background(palette.surface).padding(20.dp),
                             verticalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Icon(Icons.Rounded.PersonAdd, null, Modifier.size(32.dp), tint = palette.ink)

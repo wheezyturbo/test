@@ -78,7 +78,7 @@ fun DocScreen(kin: Kin, doc: Doc) {
     val pager = rememberPagerState { doc.pages.size }
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().padding(horizontal = 18.dp, vertical = 12.dp),
+        Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 18.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -92,7 +92,7 @@ fun DocScreen(kin: Kin, doc: Doc) {
             RoundIcon(Icons.Rounded.Edit, "Edit document") { editing = true }
         }
         if (doc.pages.isNotEmpty()) {
-            Box(Modifier.fillMaxWidth().height(400.dp).clip(RoundedCornerShape(36.dp)).background(palette.raised)) {
+            Box(Modifier.fillMaxWidth().height(400.dp).clip(RoundedCornerShape(36.dp)).background(palette.surface)) {
                 HorizontalPager(pager) { i ->
                     val id = doc.pages[i]
                     val picture = rememberPicture(kin.store, id, thumb = false)

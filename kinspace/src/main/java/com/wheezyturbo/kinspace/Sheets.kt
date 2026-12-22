@@ -135,12 +135,12 @@ fun DetailsSheet(kin: Kin, doc: Doc, isNew: Boolean, onDismiss: () -> Unit, onDe
         Field(title, { title = it }, "Title")
         T("Who is it for?", Modifier.padding(top = 6.dp), weight = 600)
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Option("Whole family", member == null) { member = null }
-            kin.vault.people.forEach { m -> Option(m.name, member == m.id) { member = m.id } }
+            Choice("Whole family", member == null) { member = null }
+            kin.vault.people.forEach { m -> Choice(m.name, member == m.id) { member = m.id } }
         }
         T("What is it?", Modifier.padding(top = 6.dp), weight = 600)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Kind.entries.forEach { k -> Option(k.label, kind == k) { kind = k } }
+            Kind.entries.forEach { k -> Choice(k.label, kind == k) { kind = k } }
         }
         Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Pill(due?.let { "Due ${longDate(it)}" } ?: "Set expiry or renewal", Modifier.weight(1f), Icons.Rounded.CalendarMonth, palette.raised, palette.ink) { picking = true }
@@ -155,12 +155,6 @@ fun DetailsSheet(kin: Kin, doc: Doc, isNew: Boolean, onDismiss: () -> Unit, onDe
         if (onDelete != null) Pill("Delete document", Modifier.fillMaxWidth(), Icons.Rounded.Delete, palette.raised, palette.bad) { onDelete(); close() }
     }
     if (picking) PickDate(due?.let(LocalDate::ofEpochDay) ?: LocalDate.now(), { picking = false }) { due = it.toEpochDay() }
-}
-
-/** A chip for white sheets, where the unselected state needs its own fill. */
-@Composable
-private fun Option(text: String, selected: Boolean, onClick: () -> Unit) {
-    if (selected) Choice(text, true, onClick = onClick) else Pill(text, fill = palette.raised, tint = palette.muted, height = 44, onClick = onClick)
 }
 
 @Composable

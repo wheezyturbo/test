@@ -30,8 +30,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import com.wheezyturbo.kit.CardShape
 import com.wheezyturbo.kit.Gap
@@ -123,49 +127,54 @@ private fun Tank(week: Week, symbol: String, modifier: Modifier) {
     val level by animateFloatAsState(target, spring(0.5f, 40f), label = "level")
     val time = frameTime()
     val hero = palette.hero
-    val back = palette.surface
-    val over = week.left < 0
-    // The figure sits near the top, so it is over water only while the tank is mostly full.
-    val shown = Money.format(if (week.short) week.free else week.left, symbol)
 
-    Box(modifier.fillMaxWidth().height(400.dp).clip(RoundedCornerShape(40.dp)).background(back)) {
-        Canvas(Modifier.fillMaxSize()) {
-            fun wave(phase: Float, amp: Float, lift: Float, color: Color) {
-                val base = size.height * (0.97f - 0.80f * level) - lift
-                val path = Path().apply {
-                    moveTo(0f, size.height)
-                    var x = 0f
-                    while (x <= size.width + 8f) {
-                        val a = x / size.width * 2f * PI.toFloat() * 1.15f + time.value * 1.1f + phase
-                        lineTo(x, base + sin(a) * amp)
-                        x += 8f
-                    }
-                    lineTo(size.width, size.height)
-                    close()
-                }
-                drawPath(path, color)
-            }
-            wave(0f, 11.dp.toPx(), 16.dp.toPx(), hero.copy(alpha = 0.16f))
-            wave(2.1f, 9.dp.toPx(), 7.dp.toPx(), hero.copy(alpha = 0.34f))
-            wave(4.0f, 8.dp.toPx(), 0f, hero)
+    fun water(size: Size, density: Float, phase: Float, amp: Float, lift: Float) = Path().apply {
+        val base = size.height * (0.97f - 0.80f * level) - lift * density
+        moveTo(0f, size.height)
+        var x = 0f
+        while (x <= size.width + 8f) {
+            val a = x / size.width * 2f * PI.toFloat() * 1.15f + time.value * 1.1f + phase
+            lineTo(x, base + sin(a) * amp * density)
+            x += 8f
         }
-        Column(Modifier.fillMaxSize().padding(26.dp)) {
-            // A solid plate keeps the figure readable at every water level.
-            Column(Modifier.clip(RoundedCornerShape(28.dp)).background(back).padding(horizontal = 20.dp, vertical = 16.dp)) {
-                T(
-                    if (week.short) "Not enough until ${shortDate(week.until)}" else if (over) "Over this week's share" else "Safe to spend",
-                    weight = 600, color = if (over || week.short) palette.bad else palette.muted,
-                )
-                Rolling(shown, size = fit(shown, 60, 7), weight = 800, color = if (over || week.short) palette.bad else palette.ink)
-                if (!over && !week.short) T("About ${Money.format(week.perDay / 100 * 100, symbol)} a day", weight = 500)
-            }
-            Spacer(Modifier.weight(1f))
-            val low = level < 0.22f
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                val tint = if (low) palette.ink else palette.onHero
-                T("Spent ${Money.format(week.spent, symbol)}", Modifier.weight(1f), weight = 600, color = tint, tabular = true)
-                T("of ${Money.format(week.allowance, symbol)}", weight = 600, color = tint, tabular = true)
-            }
+        lineTo(size.width, size.height)
+        close()
+    }
+
+    Box(modifier.fillMaxWidth().height(400.dp).clip(RoundedCornerShape(40.dp)).background(palette.surface)) {
+        Canvas(Modifier.fillMaxSize()) {
+            drawPath(water(size, density, 0f, 11f, 16f), hero.copy(alpha = 0.14f))
+            drawPath(water(size, density, 2.1f, 9f, 7f), hero.copy(alpha = 0.26f))
+            drawPath(water(size, density, 4.0f, 8f, 0f), hero)
+        }
+        TankText(week, symbol, null, Modifier)
+        // The same words again in white, showing only below the waterline.
+        TankText(
+            week, symbol, palette.onHero,
+            Modifier.clearAndSetSemantics {}.drawWithContent {
+                clipPath(water(size, density, 4.0f, 8f, 0f)) { this@drawWithContent.drawContent() }
+            },
+        )
+    }
+}
+
+/** [under] is the colour to use for everything when drawn below the waterline. */
+@Composable
+private fun TankText(week: Week, symbol: String, under: Color?, modifier: Modifier) {
+    val over = week.left < 0
+    val shown = Money.format(if (week.short) week.free else week.left, symbol)
+    val main = under ?: if (over || week.short) palette.bad else palette.ink
+    Column(modifier.fillMaxSize().padding(horizontal = 28.dp, vertical = 26.dp)) {
+        T(
+            if (week.short) "Not enough until ${shortDate(week.until)}" else if (over) "Over this week's share" else "Safe to spend",
+            size = 17, weight = 600, color = main,
+        )
+        Rolling(shown, size = fit(shown, 66, 7), weight = 800, color = main)
+        if (!over && !week.short) T("About ${Money.format(week.perDay / 100 * 100, symbol)} a day", size = 17, weight = 600, color = main)
+        Spacer(Modifier.weight(1f))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            T("Spent ${Money.format(week.spent, symbol)}", Modifier.weight(1f), weight = 600, color = under ?: palette.ink, tabular = true)
+            T("of ${Money.format(week.allowance, symbol)}", weight = 600, color = under ?: palette.ink, tabular = true)
         }
     }
 }

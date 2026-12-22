@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -53,6 +55,7 @@ import com.wheezyturbo.kit.RoundIcon
 import com.wheezyturbo.kit.Sheet
 import com.wheezyturbo.kit.Snack
 import com.wheezyturbo.kit.T
+import com.wheezyturbo.kit.fit
 import com.wheezyturbo.kit.palette
 import com.wheezyturbo.kit.press
 import kotlin.math.abs
@@ -117,7 +120,13 @@ private fun <E> Chips(all: List<E>, selected: E, label: (E) -> String, onPick: (
     Row(
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 18.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) { all.forEach { Choice(label(it), it == selected) { onPick(it) } } }
+    ) {
+        all.forEach { item ->
+            val view = remember { BringIntoViewRequester() }
+            LaunchedEffect(item == selected) { if (item == selected) view.bringIntoView() }
+            Choice(label(item), item == selected, Modifier.bringIntoViewRequester(view)) { onPick(item) }
+        }
+    }
 }
 
 /** The card takes its colour from the strongest piece of the look. */
@@ -133,7 +142,7 @@ fun LookCard(look: Look, closet: Closet, modifier: Modifier = Modifier, onSave: 
         Box(Modifier.align(Alignment.Center).padding(top = 40.dp).fillMaxWidth(0.86f).height(300.dp).clip(CircleShape).background(accent.copy(alpha = 0.28f)))
         Figure(closet.profile, look.pieces, Modifier.fillMaxSize().padding(top = 78.dp, bottom = 74.dp))
         Row(Modifier.padding(start = 26.dp, end = 16.dp, top = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-            T(look.name, Modifier.weight(1f), size = 28, weight = 800, color = ink, maxLines = 1)
+            T(look.name, Modifier.weight(1f), size = fit(look.name, 28, 11), weight = 800, color = ink, maxLines = 2)
             Box(
                 Modifier.press(onClick = onSave).size(50.dp).clip(CircleShape).background(Color.White),
                 contentAlignment = Alignment.Center,
@@ -185,7 +194,7 @@ fun LookSheet(look: Look, closet: Closet, onDismiss: () -> Unit, search: (String
 fun SavedScreen(closet: Closet, update: Update, snack: Snack, search: (String) -> Unit, onBack: () -> Unit) {
     var open by remember { mutableStateOf<Look?>(null) }
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding()
+        Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).navigationBarsPadding()
             .padding(horizontal = 18.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {

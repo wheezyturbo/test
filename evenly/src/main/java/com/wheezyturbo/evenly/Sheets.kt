@@ -40,6 +40,7 @@ import com.wheezyturbo.kit.Snack
 import com.wheezyturbo.kit.T
 import com.wheezyturbo.kit.fit
 import com.wheezyturbo.kit.palette
+import com.wheezyturbo.kit.softFill
 import java.time.LocalDate
 
 /** Stores a move. [nextPay] replaces the planned payday when an income says when the next one is. */
@@ -81,16 +82,16 @@ fun MoveSheet(
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Pill(
                 if (day == today.toEpochDay()) "Today" else shortDate(LocalDate.ofEpochDay(day)),
-                Modifier.weight(1f), Icons.Rounded.CalendarMonth, palette.raised, palette.ink, height = 50,
+                Modifier.weight(1f), Icons.Rounded.CalendarMonth, softFill, palette.ink, height = 50,
             ) { picking = 1 }
             if (old != null) {
-                Pill("Delete", Modifier.weight(1f), Icons.Rounded.Delete, palette.raised, palette.bad, height = 50) { onDelete(); close() }
+                Pill("Delete", Modifier.weight(1f), Icons.Rounded.Delete, softFill, palette.bad, height = 50) { onDelete(); close() }
             }
         }
         if (income && old == null) {
             Pill(
                 next?.let { "Next pay ${shortDate(LocalDate.ofEpochDay(it))}" } ?: "When is the next pay?",
-                Modifier.fillMaxWidth(), Icons.Rounded.CalendarMonth, palette.raised, palette.ink, height = 50,
+                Modifier.fillMaxWidth(), Icons.Rounded.CalendarMonth, softFill, palette.ink, height = 50,
             ) { picking = 2 }
             if (budget.taxPercent > 0 && parsed > 0) {
                 T("${Money.format(parsed * budget.taxPercent / 100, budget.symbol)} goes to your tax pot.", size = 14, color = palette.muted)
@@ -134,7 +135,7 @@ fun BillSheet(old: Bill?, symbol: String, onDismiss: () -> Unit, onDelete: () ->
             close()
         }
         if (old != null) {
-            Pill("Delete bill", Modifier.fillMaxWidth(), Icons.Rounded.Delete, palette.raised, palette.bad) { onDelete(); close() }
+            Pill("Delete bill", Modifier.fillMaxWidth(), Icons.Rounded.Delete, softFill, palette.bad) { onDelete(); close() }
         }
     }
 }
@@ -153,7 +154,7 @@ fun Setup(budget: Budget, first: Boolean, snack: Snack, update: Update, onDone: 
     val spare = if (cushion.isBlank()) 0L else Money.parse(cushion)
 
     val frame = if (first) {
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().imePadding()
+        Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).navigationBarsPadding().imePadding()
             .padding(horizontal = 22.dp, vertical = 24.dp)
     } else {
         Modifier
@@ -170,7 +171,7 @@ fun Setup(budget: Budget, first: Boolean, snack: Snack, update: Update, onDone: 
         Field(cushion, { cushion = it }, "Safety cushion to never touch (optional)", keyboard = KeyboardType.Decimal)
         Pill(
             next?.takeIf { it > today.toEpochDay() }?.let { "Next pay ${shortDate(LocalDate.ofEpochDay(it))}" } ?: "Set next payday (optional)",
-            Modifier.fillMaxWidth(), Icons.Rounded.CalendarMonth, palette.raised, palette.ink,
+            Modifier.fillMaxWidth(), Icons.Rounded.CalendarMonth, softFill, palette.ink,
         ) { picking = true }
         T("Keep back for tax from each income", Modifier.padding(top = 6.dp), weight = 600)
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

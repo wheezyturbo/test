@@ -51,6 +51,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.wheezyturbo.kit.CardShape
 import com.wheezyturbo.kit.Gap
+import com.wheezyturbo.kit.OnSurface
 import com.wheezyturbo.kit.Pill
 import com.wheezyturbo.kit.RoundIcon
 import com.wheezyturbo.kit.T
@@ -88,7 +89,7 @@ fun FamilyScreen(kin: Kin) {
     }
 
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().padding(horizontal = 18.dp, vertical = 12.dp),
+        Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 18.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -172,7 +173,7 @@ private fun Panel(title: String, body: String, content: @Composable () -> Unit) 
     Column(Modifier.fillMaxWidth().clip(CardShape).background(palette.surface).padding(22.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         T(title, size = 20, weight = 700)
         T(body, size = 15, color = palette.muted)
-        content()
+        OnSurface(content)
     }
 }
 

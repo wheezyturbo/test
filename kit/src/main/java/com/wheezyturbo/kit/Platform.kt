@@ -103,10 +103,10 @@ fun BackupRow(app: String, export: () -> JSONObject, restore: (JSONObject) -> Un
         }
     }
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Pill("Back up", Modifier.weight(1f), Icons.Rounded.Upload, palette.raised, palette.ink) {
+        Pill("Back up", Modifier.weight(1f), Icons.Rounded.Upload, softFill, palette.ink) {
             save.launch("${app.lowercase()}-backup-${LocalDate.now()}.json")
         }
-        Pill("Restore", Modifier.weight(1f), Icons.Rounded.Download, palette.raised, palette.ink) {
+        Pill("Restore", Modifier.weight(1f), Icons.Rounded.Download, softFill, palette.ink) {
             load.launch(arrayOf("application/json", "application/octet-stream", "text/plain"))
         }
     }

@@ -9,6 +9,8 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -44,8 +46,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -54,6 +58,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -75,6 +80,16 @@ val CardShape = RoundedCornerShape(28.dp)
 @Composable
 fun Gap(h: Int) = Spacer(Modifier.height(h.dp))
 
+private val LocalOnSurface = compositionLocalOf { false }
+
+/** Marks content that sits on a sheet or card, so controls inside pick a fill that shows up there. */
+@Composable
+fun OnSurface(content: @Composable () -> Unit) = CompositionLocalProvider(LocalOnSurface provides true, content = content)
+
+/** The quiet fill for fields and secondary buttons: white on the page, tinted on a white sheet. */
+val softFill: Color
+    @Composable get() = if (LocalOnSurface.current) palette.raised else palette.surface
+
 /** Solid pill button. */
 @Composable
 fun Pill(
@@ -87,7 +102,7 @@ fun Pill(
     height: Int = 58,
     onClick: () -> Unit,
 ) {
-    val bg by animateColorAsState(if (enabled) fill else palette.raised, label = "fill")
+    val bg by animateColorAsState(if (enabled) fill else softFill, label = "fill")
     val fg by animateColorAsState(if (enabled) tint else palette.muted, label = "tint")
     Row(
         modifier
@@ -124,7 +139,7 @@ fun RoundIcon(
 
 @Composable
 fun Choice(text: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val bg by animateColorAsState(if (selected) palette.ink else palette.surface, label = "chip")
+    val bg by animateColorAsState(if (selected) palette.ink else softFill, label = "chip")
     val fg by animateColorAsState(if (selected) palette.bg else palette.muted, label = "chipText")
     Box(
         modifier
@@ -148,6 +163,10 @@ fun Field(
     lines: Int = 1,
     size: Int = 17,
 ) {
+    val touch = remember { MutableInteractionSource() }
+    val focused by touch.collectIsFocusedAsState()
+    // The label rests in the field like a hint, then moves up once there is something to label.
+    val resting = value.isEmpty() && !focused
     BasicTextField(
         value = value,
         onValueChange = onChange,
@@ -156,17 +175,22 @@ fun Field(
         minLines = lines,
         maxLines = if (lines == 1) 1 else 8,
         textStyle = LocalTextStyle.current.merge(kitStyle(size, 500, palette.ink)),
+        interactionSource = touch,
         cursorBrush = SolidColor(palette.ink),
         keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, keyboardType = keyboard),
         decorationBox = { inner ->
-            Column(
+            Box(
                 Modifier
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(palette.raised)
-                    .padding(horizontal = 18.dp, vertical = 11.dp),
+                    .clip(RoundedCornerShape(22.dp))
+                    .background(softFill)
+                    .padding(horizontal = 20.dp, vertical = 11.dp),
+                contentAlignment = if (lines == 1) Alignment.CenterStart else Alignment.TopStart,
             ) {
-                T(label, size = 13, weight = 500, color = palette.muted)
-                Box(Modifier.fillMaxWidth()) { inner() }
+                Column(Modifier.alpha(if (resting) 0f else 1f)) {
+                    T(label, size = 13, weight = 500, color = palette.muted, maxLines = 1)
+                    Box(Modifier.fillMaxWidth()) { inner() }
+                }
+                if (resting) T(label, Modifier.padding(top = if (lines == 1) 0.dp else 4.dp), weight = 500, color = palette.muted, maxLines = 1)
             }
         },
     )
@@ -192,7 +216,8 @@ fun Sheet(onDismiss: () -> Unit, content: @Composable ColumnScope.(close: () -> 
                 .padding(bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            content { scope.launch { state.hide() }.invokeOnCompletion { onDismiss() } }
+            val column = this
+            OnSurface { column.content { scope.launch { state.hide() }.invokeOnCompletion { onDismiss() } } }
         }
     }
 }

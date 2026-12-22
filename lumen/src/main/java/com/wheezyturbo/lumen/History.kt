@@ -30,7 +30,7 @@ data class History(val sits: List<Sit> = emptyList()) {
         return n
     }
 
-    val totalMinutes: Int get() = sits.sumOf { it.seconds } / 60
+    val totalMinutes: Int get() = (sits.sumOf { it.seconds } + 30) / 60
     val favourite: Int? get() = sits.groupBy { it.scene }.maxByOrNull { (_, s) -> s.sumOf { it.seconds } }?.key
 
     fun toJson(): JSONObject = JSONObject().put("sits", sits.toJsonArray {

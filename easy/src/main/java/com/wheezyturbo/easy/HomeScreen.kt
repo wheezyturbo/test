@@ -107,7 +107,7 @@ fun HomeScreen(home: Home, go: (String) -> Unit) {
         }
     }
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding()
+        Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).navigationBarsPadding()
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -175,7 +175,7 @@ private fun HoldButton(onHeld: () -> Unit) {
             drawCircle(fill)
             drawArc(ring, -90f, 360f * progress.value, false, style = Stroke(5.dp.toPx(), cap = StrokeCap.Round))
         }
-        Icon(Icons.Rounded.Settings, null, Modifier.size(28.dp))
+        Icon(Icons.Rounded.Settings, null, Modifier.size(28.dp), tint = ring)
     }
 }
 
